@@ -1,0 +1,2983 @@
+[
+ {
+  "id": "86ex7t70b",
+  "date": "2026-04-23",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core / Handstand",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 6",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Incline Chest Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Converging Chest Press Machine",
+    "detail": "3x8 @11",
+    "load": 11,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 3.4",
+    "load": 3.4,
+    "done": false
+   },
+   {
+    "name": "Close Grip Chest Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Dumbell Arm Curl into Hammar Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Extension",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Bar Arm Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 13",
+    "load": 13,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x8",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Woodchopper",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   }
+  ]
+ },
+ {
+  "id": "86ex7t707",
+  "date": "2026-04-23",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 6",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "RDL",
+    "detail": "30kg bar ; 4x8@25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x8@12",
+    "load": 12,
+    "done": false
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Anti-rotation holds",
+    "detail": "3x20s=@6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Copenhagen Blank",
+    "detail": "3x10s",
+    "load": null,
+    "done": false
+   }
+  ]
+ },
+ {
+  "id": "86ex7t75x",
+  "date": "2026-04-21",
+  "list": "Strength",
+  "session_name": "Weighted Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 6",
+  "load_used": 8,
+  "exercises": []
+ },
+ {
+  "id": "86ex7t7qq",
+  "date": "2026-04-21",
+  "list": "Strength",
+  "session_name": "Weighted Mobility +Runner's Strength + Polymetrics",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 5",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ex7t7p3",
+  "date": "2026-04-15",
+  "list": "Strength",
+  "session_name": "Primal Mobility + WOD Nation",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 4",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ex7t6zm",
+  "date": "2026-04-14",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 6",
+  "load_used": 45,
+  "exercises": [
+   {
+    "name": "Deadlifts",
+    "detail": "3x8 @ 30",
+    "load": 30,
+    "done": true
+   },
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ #32 27",
+    "load": 27,
+    "done": true
+   },
+   {
+    "name": "Diverging Seated Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": false
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Inclined shoulder Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "3x6 @6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Arnold Press",
+    "detail": "3x8 @6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Single Arm Lateral Raises",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Cross-Body Tricep aka. Around The World",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": false
+   },
+   {
+    "name": "Rear delt fly",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": false
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex7t6yw",
+  "date": "2026-04-13",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 6",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Deadlift",
+    "detail": "4x8 @=40K",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Hack Squat",
+    "detail": "4x8 @ 20Kg / Side",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=45Kg / Side",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=25Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction & Hold",
+    "detail": "3x10 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Abduction & Pulses",
+    "detail": "3x10 @ 34.3",
+    "load": 34.3,
+    "done": false
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec @ 5",
+    "load": 5,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex72qbv",
+  "date": "2026-04-10",
+  "list": "Strength",
+  "session_name": "Weighted Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": null,
+  "load_used": 8,
+  "exercises": []
+ },
+ {
+  "id": "86ex6zfgx",
+  "date": "2026-04-09",
+  "list": "Strength",
+  "session_name": "Weighted Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 8,
+  "exercises": []
+ },
+ {
+  "id": "86ex38ku5",
+  "date": "2026-04-07",
+  "list": "Strength",
+  "session_name": "Runner's Strength + Polymetrics",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 5",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ex38m6f",
+  "date": "2026-04-06",
+  "list": "Strength",
+  "session_name": "Long Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Hard",
+  "week": "Week 5",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ex38kv3",
+  "date": "2026-04-05",
+  "list": "Strength",
+  "session_name": "Weighted Mobility / Primal Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 5",
+  "load_used": null,
+  "exercises": [
+   {
+    "name": "Wighted",
+    "detail": "1KB => 8kg",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex38kw1",
+  "date": "2026-04-04",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core / Handstand",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 5",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 3.4",
+    "load": 3.4,
+    "done": false
+   },
+   {
+    "name": "Close Grip Chest Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Dumbell Arm Curl into Hammar Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Extension",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Bar Arm Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 13",
+    "load": 13,
+    "done": false
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x8",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Woodchopper",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex38kwz",
+  "date": "2026-04-03",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 5",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@30",
+    "load": 30,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "RDL",
+    "detail": "25kg bar ; 4x8@25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x8@12",
+    "load": 12,
+    "done": true
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Anti-rotation holds",
+    "detail": "3x20s=@6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Copenhagen Blank",
+    "detail": "3x10s",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex38kt7",
+  "date": "2026-04-02",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 5",
+  "load_used": 45,
+  "exercises": [
+   {
+    "name": "Deadlifts",
+    "detail": "4x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Single Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": false
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 15",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "3x6 @6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Arnold Press",
+    "detail": "3x8 @6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Single Arm Lateral Raises",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ex35y5t",
+  "date": "2026-03-30",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 5",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Deadlift",
+    "detail": "4x8 @=40K",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Hack Squat",
+    "detail": "4x8 @ 15Kg / Side",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "4x8 @=45Kg / Side",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "4x8 @=25Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "4x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "4x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction & Hold",
+    "detail": "4x10 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Abduction & Pulses",
+    "detail": "3x10 @ 34.3",
+    "load": 34.3,
+    "done": false
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec @ 5",
+    "load": 5,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewytq1t",
+  "date": "2026-03-28",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 4",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "RDL",
+    "detail": "25kg bar ; 4x8@25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x10@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@6",
+    "load": 6,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewytq2g",
+  "date": "2026-03-23",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 4",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 3.4",
+    "load": 3.4,
+    "done": true
+   },
+   {
+    "name": "Close Grip Chest Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Extension",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Bar Arm Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 13",
+    "load": 13,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x8",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewytqy2",
+  "date": "2026-03-21",
+  "list": "Strength",
+  "session_name": "Weighted Mobility / Primal Mobility / Handstand",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 4",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ewqy4c5",
+  "date": "2026-03-20",
+  "list": "Strength",
+  "session_name": "Runner's Strength + Polymetrics",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 4",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ewytq0t",
+  "date": "2026-03-17",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 4",
+  "load_used": 45,
+  "exercises": [
+   {
+    "name": "Deadlifts",
+    "detail": "3x8 @ #45 30",
+    "load": 30,
+    "done": true
+   },
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Single Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": false
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 15",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "3x6 @6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Arnold Press",
+    "detail": "3x8 @6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Single Arm Lateral Raises",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewytnrk",
+  "date": "2026-03-16",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 4",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Deadlift",
+    "detail": "4x8 @=40K",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Hack Squat",
+    "detail": "3x8 @ 10Kg / Side",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=45Kg / Side",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=20Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction & Hold",
+    "detail": "3x10 @ 34.3",
+    "load": 34.3,
+    "done": true
+   },
+   {
+    "name": "Hip Abduction & Pulses",
+    "detail": "3x10 @ 34.3",
+    "load": 34.3,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec",
+    "load": null,
+    "done": false
+   }
+  ]
+ },
+ {
+  "id": "86ewtkkw8",
+  "date": "2026-03-07",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 3",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Extension",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Bar Arm Curl",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x6",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewtkkt9",
+  "date": "2026-03-06",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 3",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@25, 3 says single leg",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "3x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "RDL",
+    "detail": "2DB; 2x8@20",
+    "load": 20,
+    "done": false
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": false
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 4x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x10@10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@6",
+    "load": 6,
+    "done": false
+   }
+  ]
+ },
+ {
+  "id": "86ewtkm1y",
+  "date": "2026-03-05",
+  "list": "Strength",
+  "session_name": "Runner's Strength + Polymetrics",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ewtkmfp",
+  "date": "2026-03-04",
+  "list": "Strength",
+  "session_name": "Weighted Mobility / Primal Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ewt9w0p",
+  "date": "2026-03-03",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 3",
+  "load_used": 45,
+  "exercises": [
+   {
+    "name": "Deadlifts",
+    "detail": "3x8 @ 45",
+    "load": 45,
+    "done": true
+   },
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Single Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": true
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 15",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "3x6 @6",
+    "load": 6,
+    "done": false
+   },
+   {
+    "name": "Arnold Press",
+    "detail": "3x8 @6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Single Arm Lateral Raises",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewt9vtm",
+  "date": "2026-03-02",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 3",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Deadlift",
+    "detail": "4x8 @=40K",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Hack Squat",
+    "detail": "4x8 @ 7.5Kg / Side",
+    "load": 7.5,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "4x8 @=42.5Kg / Side",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=22.5Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x8 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction & Hold",
+    "detail": "4x10 @ 34.3",
+    "load": 34.3,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewqy34b",
+  "date": "2026-02-27",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 2",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Tricep Extension",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x6",
+    "load": null,
+    "done": false
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewqpbfm",
+  "date": "2026-02-26",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 2",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "3x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "RDL",
+    "detail": "2DB; 2x8@20",
+    "load": 20,
+    "done": false
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x8@10",
+    "load": 10,
+    "done": false
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@6",
+    "load": 6,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewq84pr",
+  "date": "2026-02-24",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 2",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Single Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": true
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 15",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "3x6 @6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Single Arm Lateral Raises",
+    "detail": "3x6 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewpfm15",
+  "date": "2026-02-23",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 2",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Deadlift",
+    "detail": "4x8 @=40Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Smith Machine Squat",
+    "detail": "3x8 @ 20Kg",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=40Kg / Side",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=20Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 25Kg",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x8 @ 25Kg",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction",
+    "detail": "4x10 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewp7rgz",
+  "date": "2026-02-22",
+  "list": "Strength",
+  "session_name": "Weighted Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 8,
+  "exercises": []
+ },
+ {
+  "id": "86ewn6hyj",
+  "date": "2026-02-21",
+  "list": "Strength",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Cable Fly",
+    "detail": "3x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 35",
+    "load": 35,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Cable Crunch",
+    "detail": "3x10 @ 10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewn6hvq",
+  "date": "2026-02-20",
+  "list": "Strength",
+  "session_name": "Glutes + Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Hip Thrust",
+    "detail": "4x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@42",
+    "load": 42,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 8=@10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "RDL",
+    "detail": "2DB; 2x8@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Single Leg BSS",
+    "detail": "2DB; 3x8=@8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Elevated Goblet Squat",
+    "detail": "3x8@10",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "Single Leg Cable Kickback",
+    "detail": "3x8=@9",
+    "load": 9,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewn6hr3",
+  "date": "2026-02-19",
+  "list": "Strength",
+  "session_name": "Back + Shoulders",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Lat Pulldown",
+    "detail": "3x8 @ 32",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Single Row Machine",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Pullover",
+    "detail": "3x8 @ 12",
+    "load": 12,
+    "done": true
+   },
+   {
+    "name": "Seated Row",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Face Pulls",
+    "detail": "3x8 @ 15",
+    "load": 15,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Around The World",
+    "detail": "3x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Lateral Raises",
+    "detail": "3x8 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": ": 10",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewn6hce",
+  "date": "2026-02-18",
+  "list": "Strength",
+  "session_name": "LEGS + Rider Prep",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Hack Squat",
+    "detail": "4x8 @ 10Kg",
+    "load": 10,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=35Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=15Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 18Kg",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x10 @ 25Kg",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction",
+    "detail": "4x10 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "3x60sec",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ewn6pur",
+  "date": "2026-03-21",
+  "list": "Classic",
+  "session_name": "Mobility / Stretch / Yoga",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ewn6km0",
+  "date": "2026-03-20",
+  "list": "Classic",
+  "session_name": "Walk",
+  "status": "complete",
+  "session_type": "Walk",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k851",
+  "date": "2026-01-25",
+  "list": "26Jan19-Jan25",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k857",
+  "date": "2026-01-25",
+  "list": "26Jan19-Jan25",
+  "session_name": "Long Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Peak",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k84t",
+  "date": "2026-01-25",
+  "list": "26Jan19-Jan25",
+  "session_name": "Yin Yoga",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k84k",
+  "date": "2026-01-24",
+  "list": "26Jan19-Jan25",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k84g",
+  "date": "2026-01-24",
+  "list": "26Jan19-Jan25",
+  "session_name": "Prehab + Runner's Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": 10,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k846",
+  "date": "2026-01-24",
+  "list": "26Jan19-Jan25",
+  "session_name": "Primal Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k82e",
+  "date": "2026-01-23",
+  "list": "26Jan19-Jan25",
+  "session_name": "Upper Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k824",
+  "date": "2026-01-23",
+  "list": "26Jan19-Jan25",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "PEC Fly Machine",
+    "detail": "3x8 @ 25.18.18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 9",
+    "load": 9,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 23.29.29",
+    "load": 29,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x10 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "2x6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew8k834",
+  "date": "2026-01-23",
+  "list": "26Jan19-Jan25",
+  "session_name": "Glutes + Core + Runner's Strength",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Single Leg Hip Thrust",
+    "detail": "3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@35",
+    "load": 35,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew8k817",
+  "date": "2026-01-23",
+  "list": "26Jan19-Jan25",
+  "session_name": "Yoga",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k83a",
+  "date": "2026-01-22",
+  "list": "26Jan19-Jan25",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k830",
+  "date": "2026-01-22",
+  "list": "26Jan19-Jan25",
+  "session_name": "Intervals Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Hard",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k82k",
+  "date": "2026-01-22",
+  "list": "26Jan19-Jan25",
+  "session_name": "Runner's Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k82u",
+  "date": "2026-01-21",
+  "list": "26Jan19-Jan25",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k81u",
+  "date": "2026-01-20",
+  "list": "26Jan19-Jan25",
+  "session_name": "Lower Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k81g",
+  "date": "2026-01-20",
+  "list": "26Jan19-Jan25",
+  "session_name": "LEGS + Rider Prep + Runner Strength",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Squat",
+    "detail": "3x8 @ 40Kg",
+    "load": 40,
+    "done": true
+   },
+   {
+    "name": "RDL",
+    "detail": "3x6.8.8 @ 40Kg",
+    "load": 40,
+    "done": false
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=30Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=15Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x10 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction",
+    "detail": "4x10 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Abduction",
+    "detail": "4x10 @ 32Kg",
+    "load": 32,
+    "done": false
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "4x45sec",
+    "load": null,
+    "done": false
+   }
+  ]
+ },
+ {
+  "id": "86ew8k81x",
+  "date": "2026-01-20",
+  "list": "26Jan19-Jan25",
+  "session_name": "Easy Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k840",
+  "date": "2026-01-19",
+  "list": "26Jan19-Jan25",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew8k83p",
+  "date": "2026-01-19",
+  "list": "26Jan19-Jan25",
+  "session_name": "Back + Sholders + Weighted Mobility",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 3",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Lat Pulldowns",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Seated Rows",
+    "detail": "3x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Wide Shoulder Press into Narrow",
+    "detail": "1x8 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Cross Body Tricep",
+    "detail": "3x8 @ 4",
+    "load": 4,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "10",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Farmer's Carries",
+    "detail": "8",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew8k83g",
+  "date": "2026-01-19",
+  "list": "26Jan19-Jan25",
+  "session_name": "Yoga",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 3",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew7f54t",
+  "date": "2026-01-15",
+  "list": "26Jan13-Jan18",
+  "session_name": "Intervals Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew7f6dh",
+  "date": "2026-01-15",
+  "list": "26Jan13-Jan18",
+  "session_name": "LEGS + Rider Prep + Runner Strength",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "DL",
+    "detail": "3x6.6.6 @ 40Kg",
+    "load": 40,
+    "done": true
+   },
+   {
+    "name": "Squat",
+    "detail": "2x8 @ 40Kg 1x8 @ 45",
+    "load": 45,
+    "done": true
+   },
+   {
+    "name": "RDL",
+    "detail": "3x6.8.8 @ 40Kg",
+    "load": 40,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=30Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=15Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction",
+    "detail": "4x10 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "4x45sec",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew6ywt3",
+  "date": "2026-01-14",
+  "list": "26Jan13-Jan18",
+  "session_name": "Back + Sholders + Weighted Mobility",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 2",
+  "load_used": 30,
+  "exercises": [
+   {
+    "name": "BB Rows",
+    "detail": "4x8 @ 30",
+    "load": 30,
+    "done": true
+   },
+   {
+    "name": "Lat Pulldown",
+    "detail": "4x8 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Machine Row",
+    "detail": "4x8 @ 30",
+    "load": 30,
+    "done": true
+   },
+   {
+    "name": "Overhead Press",
+    "detail": "3x8 @=8",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Wild Shoulder Press into Narrow",
+    "detail": "3x8 @=6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Around the World",
+    "detail": "3x8 @=6",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew2g4wr",
+  "date": "2026-01-13",
+  "list": "26Jan5-Jan11",
+  "session_name": "Long Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Peak",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2g4wv",
+  "date": "2026-01-11",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2g897",
+  "date": "2026-01-11",
+  "list": "26Jan5-Jan11",
+  "session_name": "Yin Yoga",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2guw0",
+  "date": "2026-01-10",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2guvx",
+  "date": "2026-01-10",
+  "list": "26Jan5-Jan11",
+  "session_name": "Prehab + Runner's Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 10,
+  "exercises": []
+ },
+ {
+  "id": "86ew2gqd8",
+  "date": "2026-01-10",
+  "list": "26Jan5-Jan11",
+  "session_name": "Primal Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2f3jz",
+  "date": "2026-01-09",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2eq79",
+  "date": "2026-01-09",
+  "list": "26Jan5-Jan11",
+  "session_name": "Back + Sholders + Weighted Mobility",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Primal Mobility @ Home",
+    "detail": "",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew2f2y5",
+  "date": "2026-01-09",
+  "list": "26Jan5-Jan11",
+  "session_name": "Yoga",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2gqda",
+  "date": "2026-01-08",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2g4wq",
+  "date": "2026-01-08",
+  "list": "26Jan5-Jan11",
+  "session_name": "Glutes + Core + Runner's Strength",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 10,
+  "exercises": [
+   {
+    "name": "Single Leg Hip Thrust",
+    "detail": "3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Single Leg RDL",
+    "detail": "2DB; 3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Single Leg Reverse Lunge",
+    "detail": "2DB; 3x8=@20",
+    "load": 20,
+    "done": true
+   },
+   {
+    "name": "Seated Upductors with Pulses Machine",
+    "detail": "4x10=@35",
+    "load": 35,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew2guvw",
+  "date": "2026-01-08",
+  "list": "26Jan5-Jan11",
+  "session_name": "Intervals Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Hard",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2g89b",
+  "date": "2026-01-07",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2gqd9",
+  "date": "2026-01-07",
+  "list": "26Jan5-Jan11",
+  "session_name": "Full body Calistanics + Rider Prep",
+  "status": "complete",
+  "session_type": "Calisthenics",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 10,
+  "exercises": []
+ },
+ {
+  "id": "86ew2g898",
+  "date": "2026-01-07",
+  "list": "26Jan5-Jan11",
+  "session_name": "Runner's Mobility",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2ga2j",
+  "date": "2026-01-06",
+  "list": "26Jan5-Jan11",
+  "session_name": "Upper Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2ga2g",
+  "date": "2026-01-06",
+  "list": "26Jan5-Jan11",
+  "session_name": "Chest - Arms - Core",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 0,
+  "exercises": [
+   {
+    "name": "Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Incline Dumbell Press",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "PEC Fly Machine",
+    "detail": "3x8 @ 25.18.18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Arm Curl Machine",
+    "detail": "3x8 @ 9",
+    "load": 9,
+    "done": true
+   },
+   {
+    "name": "Triceps Extension Machine",
+    "detail": "3x8 @ 23.29.29",
+    "load": 29,
+    "done": true
+   },
+   {
+    "name": "Tricep Kick Back",
+    "detail": "3x8 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Chicken Wings",
+    "detail": "3x10 @ 6",
+    "load": 6,
+    "done": true
+   },
+   {
+    "name": "Pushups",
+    "detail": "2x6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Core Leg Up",
+    "detail": "3x6",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Dead Bug",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   },
+   {
+    "name": "Blank Pullover",
+    "detail": "3x12 @ 8",
+    "load": 8,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew2ga2e",
+  "date": "2026-01-06",
+  "list": "26Jan5-Jan11",
+  "session_name": "Easy Run",
+  "status": "complete",
+  "session_type": "Run",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2gbur",
+  "date": "2026-01-05",
+  "list": "26Jan5-Jan11",
+  "session_name": "Lower Body Stretch",
+  "status": "complete",
+  "session_type": "Recovery",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew2gbuh",
+  "date": "2026-01-05",
+  "list": "26Jan5-Jan11",
+  "session_name": "LEGS + Rider Prep + Runner Strength",
+  "status": "complete",
+  "session_type": "Gym",
+  "intensity": "Moderate",
+  "week": "Week 1",
+  "load_used": 40,
+  "exercises": [
+   {
+    "name": "Squat",
+    "detail": "3x8 @ 40Kg",
+    "load": 40,
+    "done": true
+   },
+   {
+    "name": "RDL",
+    "detail": "3x6.8.8 @ 40Kg",
+    "load": 40,
+    "done": true
+   },
+   {
+    "name": "E.Leg Press",
+    "detail": "3x8 @=35Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Calf Machine",
+    "detail": "3x8 @=15Kg",
+    "load": null,
+    "done": true
+   },
+   {
+    "name": "Leg Extension",
+    "detail": "3x8 @ 18",
+    "load": 18,
+    "done": true
+   },
+   {
+    "name": "Leg Curl",
+    "detail": "3x10 @ 18.25.25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Adduction",
+    "detail": "4x10 @ 25",
+    "load": 25,
+    "done": true
+   },
+   {
+    "name": "Hip Abduction",
+    "detail": "4x10 @ 32Kg",
+    "load": 32,
+    "done": true
+   },
+   {
+    "name": "Wall Sit",
+    "detail": "4x45sec",
+    "load": null,
+    "done": true
+   }
+  ]
+ },
+ {
+  "id": "86ew2gbug",
+  "date": "2026-01-05",
+  "list": "26Jan5-Jan11",
+  "session_name": "Yoga",
+  "status": "complete",
+  "session_type": "Mobility",
+  "intensity": "Easy",
+  "week": "Week 1",
+  "load_used": null,
+  "exercises": []
+ },
+ {
+  "id": "86ew29qwc",
+  "date": "2026-01-03",
+  "list": "26Jan5-Jan11",
+  "session_name": "Stretch & Mobility",
+  "status": "complete",
+  "session_type": null,
+  "intensity": null,
+  "week": null,
+  "load_used": null,
+  "exercises": []
+ }
+]

@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,400;1,500;1,700;1,800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #F4FBFE;
+    --blue-main: #C9ECFA;
+    --secondary: #DEEAD8;
+    --accent: #EAD9A6;
+    --text: #4B3A2F;
+    --deep: #755F4D;
+    --white: #FFFFFF;
+    --blue-light: #FAFDFF;
+    --green-light: #F0F6ED;
+    --yellow-light: #FAF1D2;
+    --coral: #D96060;
+    --bar-green: #5EAF7A;
+    --line: rgba(74,57,45,.14);
+    --shadow: 0 18px 45px rgba(74,57,45,.10);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font-family: inherit; }
+
+  /* ---- Topbar ---- */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(244,251,254,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 0; flex-wrap: wrap;
+  }
+  .brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--deep); white-space: nowrap; }
+  .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--blue-main); box-shadow: 0 0 0 6px rgba(167,216,240,.3); }
+  .tab-nav { display: flex; gap: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .tab-btn {
+    border: 0; background: transparent; color: var(--text); font-weight: 700; font-size: 13px;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: .15s ease;
+  }
+  .tab-btn:hover { background: var(--green-light); }
+  .tab-btn.active { background: var(--deep); color: var(--bg); }
+
+  .page { width: min(1280px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 70px; }
+
+  .page-header { margin-bottom: 22px; }
+  .eyebrow-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light); color: var(--deep);
+    border: 1px solid rgba(200,216,193,.8);
+    padding: 5px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 12px; margin-bottom: 10px;
+  }
+  .page-header h1 { font-size: 26px; margin: 0 0 4px; font-weight: 800; letter-spacing: -.02em; color: var(--deep); }
+  .page-header p { margin: 0; color: rgba(74,57,45,.68); font-size: 13.5px; }
+
+  /* ---- Loading / fallback ---- */
+  #loadState { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; gap: 14px; color: rgba(74,57,45,.6); }
+  #loadState.hidden, #app.hidden, #fallback.hidden { display: none; }
+  .fallback-wrap { display: flex; justify-content: center; padding: 60px 0; }
+  .dropzone {
+    border: 2px dashed var(--line); border-radius: var(--radius-lg); padding: 28px 36px;
+    text-align: center; background: var(--white); max-width: 460px; box-shadow: var(--shadow);
+  }
+  .dropzone strong { color: var(--deep); }
+  .btn {
+    display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 999px;
+    background: var(--blue-main); color: var(--text); border: none; cursor: pointer; font-size: 13px; font-weight: 800;
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+
+  /* ---- Filters ---- */
+  .filters {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: end;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 18px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .filters .field { display: flex; flex-direction: column; gap: 5px; }
+  .filters label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--deep); font-weight: 700; }
+  .filters input, .filters select {
+    padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 13px;
+    background: var(--blue-light); color: var(--text); min-width: 130px;
+  }
+  .filters input:focus, .filters select:focus { outline: none; border-color: var(--blue-main); box-shadow: 0 0 0 4px rgba(167,216,240,.25); }
+  .filters .field.locked { display: none; }
+  .presets { display: flex; gap: 6px; }
+  .preset-btn {
+    padding: 7px 12px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--white); cursor: pointer; color: var(--text);
+  }
+  .preset-btn:hover, .preset-btn.active { background: var(--blue-main); border-color: var(--blue-main); }
+  .reset-link { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--deep); cursor: pointer; align-self: center; text-decoration: underline; }
+
+  /* ---- Summary cards ---- */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 18px 20px; box-shadow: var(--shadow); border-top: 4px solid var(--line);
+  }
+  .card.c-blue { border-top-color: var(--blue-main); }
+  .card.c-green { border-top-color: var(--secondary); }
+  .card.c-yellow { border-top-color: var(--accent); }
+  .card.c-brown { border-top-color: var(--deep); }
+  .card.c-coral { border-top-color: var(--coral); }
+  .card .label { font-size: 11.5px; color: var(--deep); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .card .value { font-size: 27px; font-weight: 800; margin-top: 6px; color: var(--text); }
+  .card .value small { font-size: 14px; color: rgba(74,57,45,.55); font-weight: 600; }
+
+  /* ---- Charts ---- */
+  .charts { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
+  .chart-card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 20px 24px; box-shadow: var(--shadow); border-top: 4px solid var(--line);
+  }
+  .chart-card.c-brown { border-top-color: var(--deep); }
+  .chart-card.c-coral { border-top-color: var(--coral); }
+  .chart-card.c-green { border-top-color: var(--bar-green); }
+  .chart-card.c-blue { border-top-color: var(--blue-main); }
+  .chart-card h3 { margin: 0 0 12px; font-size: 13.5px; color: var(--deep); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .chart-card canvas { max-height: 440px; }
+  .chart-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chart-card-header h3 { margin: 0; }
+  .month-nav { display: flex; align-items: center; gap: 6px; }
+  .month-nav-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line);
+    background: var(--white); color: var(--deep); font-size: 15px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .month-nav-btn:hover { background: var(--blue-main); border-color: var(--blue-main); }
+  .month-nav select {
+    padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 12.5px;
+    font-weight: 700; background: var(--blue-light); color: var(--text);
+  }
+
+  /* ---- Tab-scoped visibility ---- */
+  .running-only, .strength-only { display: none; }
+  .running-only.visible, .strength-only.visible { display: block; }
+
+  /* ---- Table ---- */
+  .table-card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .table-card .table-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 0; flex-wrap: wrap; gap: 6px; }
+  .table-card .table-header h3 { margin: 0; font-size: 15px; color: var(--deep); font-weight: 800; }
+  .table-card .count-badge { font-size: 12px; color: rgba(74,57,45,.55); font-weight: 600; }
+
+  /* ---- Personal Bests badge cards ---- */
+  .pb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 20px 22px; }
+  .pb-card {
+    background: var(--blue-light); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 18px 16px; text-align: center;
+  }
+  .pb-card.empty { opacity: .5; }
+  .pb-badge {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: var(--text);
+    background: var(--white); border: 3px solid var(--line);
+  }
+  .pb-badge.c-blue { border-color: var(--blue-main); background: linear-gradient(160deg, var(--blue-main), var(--white)); }
+  .pb-badge.c-green { border-color: var(--bar-green); background: linear-gradient(160deg, var(--secondary), var(--white)); }
+  .pb-badge.c-yellow { border-color: var(--accent); background: linear-gradient(160deg, var(--accent), var(--white)); }
+  .pb-badge.c-brown { border-color: var(--deep); background: linear-gradient(160deg, #cdbfae, var(--white)); }
+  .pb-badge.c-coral { border-color: var(--coral); background: linear-gradient(160deg, #f0bcbc, var(--white)); }
+  .pb-label { font-weight: 800; color: var(--deep); font-size: 13.5px; margin-bottom: 12px; }
+  .pb-stats { display: flex; justify-content: center; gap: 18px; }
+  .pb-stat-block { flex: 1; }
+  .pb-stat-tag {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .05em; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .pb-stat-tag.best { color: var(--bar-green); }
+  .pb-stat-tag.worst { color: var(--coral); }
+  .pb-time { font-size: 16px; font-weight: 800; color: var(--text); }
+  .pb-pace { font-size: 11.5px; color: rgba(74,57,45,.6); margin-top: 1px; }
+  .pb-date { font-size: 10.5px; color: rgba(74,57,45,.45); margin-top: 4px; }
+  .pb-empty-text { font-size: 12px; color: rgba(74,57,45,.5); margin-top: 6px; }
+  @media (max-width: 700px) {
+    .pb-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .table-scroll { overflow-x: auto; padding: 0 6px 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    position: sticky; top: 0; background: var(--blue-light); text-align: left; padding: 12px 14px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--deep); font-weight: 800;
+    cursor: pointer; user-select: none; white-space: nowrap; border-bottom: 1px solid var(--line);
+  }
+  thead th:hover { color: #2f6f8f; }
+  thead th.sorted { color: #2f6f8f; }
+  thead th .arrow { font-size: 10px; margin-left: 3px; }
+  tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
+  tbody tr:hover { background: var(--green-light); }
+  tbody td { padding: 11px 14px; white-space: nowrap; }
+  tbody tr.expandable { cursor: pointer; }
+  tbody tr.splits-row td { background: var(--yellow-light); padding: 12px 18px 16px; white-space: normal; }
+  .badge {
+    display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--green-light); color: var(--deep); border: 1px solid rgba(200,216,193,.8);
+  }
+  .source-tag { font-size: 11px; color: rgba(74,57,45,.55); font-weight: 600; }
+  .lap-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lap-chip { background: var(--white); border: 1px solid rgba(74,57,45,.18); border-radius: 8px; padding: 4px 10px; font-size: 12px; }
+  .lap-chip b { color: var(--deep); }
+  .muted { color: rgba(74,57,45,.5); }
+  .empty-state { text-align: center; padding: 50px 20px; color: rgba(74,57,45,.5); }
+
+  /* ---- Strength tab ---- */
+  .charts-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .charts-2col canvas { max-height: 260px; }
+  @media (max-width: 900px) { .charts-2col { grid-template-columns: 1fr; } }
+  .exercise-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exercise-chip {
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; border: 1px solid rgba(74,57,45,.18);
+  }
+  .exercise-chip.done { background: var(--green-light); border-color: rgba(94,175,122,.45); }
+  .exercise-chip.skipped { background: var(--yellow-light); border-color: rgba(217,96,96,.4); color: rgba(74,57,45,.6); text-decoration: line-through; }
+  .exercise-chip b { text-decoration: none; display: inline; color: var(--deep); }
+  .exercise-chip.skipped b { color: rgba(74,57,45,.6); }
+  .done-badge { font-size: 11.5px; font-weight: 700; }
+  .done-badge.full { color: var(--bar-green); }
+  .done-badge.partial { color: var(--accent); }
+  .done-badge.low { color: var(--coral); }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    margin-top: 36px; padding: 24px 28px; border-radius: var(--radius-lg);
+    background: var(--deep); color: var(--bg); display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap; width: min(1280px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+  .site-footer strong { display: block; }
+  .site-footer p { margin: 2px 0 0; color: rgba(244,251,254,.78); font-size: 12.5px; }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .charts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark"><span class="brand-dot"></span><span>Workout Dashboard</span></div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="running">🏃 Running</button>
+      <button class="tab-btn" data-tab="strength">💪 Strength</button>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+  <header class="page-header">
+    <span class="eyebrow-tag" id="dateRangeSub">Apple Health Export</span>
+    <h1 id="tabTitle">All Workouts</h1>
+    <p id="tabDesc">Every session synced from Apple Health.</p>
+  </header>
+
+  <div id="loadState">
+    <div>Loading <code>workouts.json</code>…</div>
+  </div>
+
+  <div id="fallback" class="hidden fallback-wrap">
+    <div class="dropzone">
+      <div>⚠️ Couldn't auto-load <strong>workouts.json</strong> (browsers block local file fetches when opened directly).</div>
+      <div style="margin-top:8px;font-size:13px;">Either run <code>python3 -m http.server</code> in this folder and open the page via <code>http://localhost:8000/dashboard.html</code>, or pick the file manually:</div>
+      <input type="file" id="fileInput" accept="application/json" style="margin-top:14px;">
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="filters" id="filtersBar">
+      <div class="field">
+        <label>From</label>
+        <input type="date" id="fromDate">
+      </div>
+      <div class="field">
+        <label>To</label>
+        <input type="date" id="toDate">
+      </div>
+      <div class="field type-field" id="typeField">
+        <label>Workout Type</label>
+        <select id="typeFilter"><option value="">All types</option></select>
+      </div>
+      <div class="field" id="sourceField">
+        <label>Source App</label>
+        <select id="sourceFilter"><option value="">All sources</option></select>
+      </div>
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-range="30">Last 30d</button>
+        <button class="preset-btn" data-range="90">Last 90d</button>
+        <button class="preset-btn" data-range="365">Last 12mo</button>
+        <button class="preset-btn" data-range="all">All time</button>
+      </div>
+      <div class="reset-link" id="resetFilters">Reset filters</div>
+    </div>
+
+    <div id="coreSection">
+    <div class="cards">
+      <div class="card c-blue">
+        <div class="label" id="card1Label">Total Workouts</div>
+        <div class="value" id="cardTotalWorkouts">–</div>
+      </div>
+      <div class="card c-green">
+        <div class="label">Total Distance</div>
+        <div class="value" id="cardTotalDistance">– <small>km</small></div>
+      </div>
+      <div class="card c-yellow">
+        <div class="label">Avg Pace</div>
+        <div class="value" id="cardAvgPace">– <small>/km</small></div>
+      </div>
+      <div class="card c-brown">
+        <div class="label" id="card4Label">Avg Heart Rate</div>
+        <div class="value" id="cardCard4">–</div>
+      </div>
+      <div class="card c-coral running-only">
+        <div class="label">Worst Pace</div>
+        <div class="value" id="cardWorstPace">– <small>/km</small></div>
+      </div>
+      <div class="card c-blue running-only">
+        <div class="label">Furthest Distance</div>
+        <div class="value" id="cardFurthestDistance">– <small>km</small></div>
+      </div>
+      <div class="card c-yellow running-only">
+        <div class="label">Least Distance</div>
+        <div class="value" id="cardLeastDistance">– <small>km</small></div>
+      </div>
+      <div class="card c-green running-only">
+        <div class="label">Max Heart Rate</div>
+        <div class="value" id="cardMaxHr">– <small>bpm</small></div>
+      </div>
+    </div>
+
+    <div class="table-card running-only" id="personalBestsCard">
+      <div class="table-header">
+        <h3>Personal Bests</h3>
+        <div class="count-badge">Estimated from each run's overall pace · not GPS splits</div>
+      </div>
+      <div class="pb-grid" id="personalBestsGrid"></div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card c-brown">
+        <h3>Pace Over Time (min/km)</h3>
+        <canvas id="paceChart"></canvas>
+      </div>
+      <div class="chart-card c-coral">
+        <h3>Heart Rate Over Time (bpm)</h3>
+        <canvas id="hrChart"></canvas>
+      </div>
+      <div class="chart-card c-green">
+        <h3>Weekly Distance (km)</h3>
+        <canvas id="weeklyChart"></canvas>
+      </div>
+      <div class="chart-card c-blue running-only" id="monthlyChartCard">
+        <div class="chart-card-header">
+          <h3>Monthly Distance (km)</h3>
+          <div class="month-nav">
+            <button class="month-nav-btn" id="prevMonthBtn" aria-label="Previous month">‹</button>
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+            <button class="month-nav-btn" id="nextMonthBtn" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Workouts</h3>
+        <div class="count-badge" id="rowCount"></div>
+      </div>
+      <div class="table-scroll">
+        <table id="workoutTable">
+          <thead>
+            <tr>
+              <th data-key="date">Date</th>
+              <th data-key="workout_type">Type</th>
+              <th data-key="duration_min">Duration</th>
+              <th data-key="distance_km">Distance</th>
+              <th data-key="avg_pace_min_per_km">Pace</th>
+              <th data-key="avg_heart_rate">Avg HR</th>
+              <th data-key="max_heart_rate">Max HR</th>
+              <th data-key="calories">Calories</th>
+              <th data-key="source_app">Source</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+
+    <div class="strength-only" id="strengthSection">
+      <div class="cards">
+        <div class="card c-blue">
+          <div class="label">Total Sessions</div>
+          <div class="value" id="cardStrengthSessions">–</div>
+        </div>
+        <div class="card c-green">
+          <div class="label">Completion Rate</div>
+          <div class="value" id="cardCompletionRate">– <small>%</small></div>
+        </div>
+        <div class="card c-coral">
+          <div class="label">Most Skipped</div>
+          <div class="value" id="cardMostSkipped" style="font-size: 18px;">–</div>
+        </div>
+        <div class="card c-brown">
+          <div class="label">Avg Load Used</div>
+          <div class="value" id="cardAvgLoad">–</div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card c-coral">
+          <h3>Most Skipped Exercises</h3>
+          <canvas id="skipChart"></canvas>
+        </div>
+        <div class="chart-card c-brown">
+          <div class="chart-card-header">
+            <h3>Load Progression</h3>
+            <select id="exercisePicker"></select>
+          </div>
+          <canvas id="loadChart"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-2col">
+        <div class="chart-card c-blue">
+          <h3>Sessions by Intensity</h3>
+          <canvas id="intensityChart"></canvas>
+        </div>
+        <div class="chart-card c-green">
+          <h3>Sessions by Type</h3>
+          <canvas id="sessionTypeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Strength Sessions</h3>
+          <div class="count-badge" id="strengthRowCount"></div>
+        </div>
+        <div class="table-scroll">
+          <table id="strengthTable">
+            <thead>
+              <tr>
+                <th data-skey="date">Date</th>
+                <th data-skey="session_name">Session</th>
+                <th data-skey="session_type">Type</th>
+                <th data-skey="intensity">Intensity</th>
+                <th data-skey="week">Week</th>
+                <th data-skey="load_used">Load Used</th>
+                <th data-skey="done_ratio">Exercises</th>
+              </tr>
+            </thead>
+            <tbody id="strengthTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div>
+    <strong>Workout Dashboard</strong>
+    <p>Parsed locally from your Apple Health export — nothing leaves this device.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  let allWorkouts = [];
+  let filtered = [];
+  let sortKey = "date";
+  let sortDir = "desc";
+  let expandedIds = new Set();
+  let charts = {};
+  let currentTab = "overview";
+  let savedTypeValue = "";
+
+  let clickupSessions = [];
+  let strengthFiltered = [];
+  let strengthSortKey = "date";
+  let strengthSortDir = "desc";
+  let expandedStrengthIds = new Set();
+  let selectedExercise = null;
+
+  const $ = (sel) => document.querySelector(sel);
+
+  // GPS/sensor dropouts occasionally log near-zero distance for a real-length
+  // workout, producing nonsense paces (e.g. 49min/0.2km = 226 min/km).
+  // Excluding those from pace stats avoids a couple of broken recordings
+  // dominating averages, best/worst pace, and the pace chart.
+  const MIN_DISTANCE_FOR_PACE_KM = 0.5;
+  const hasValidPace = (w) => w.avg_pace_min_per_km && w.distance_km >= MIN_DISTANCE_FOR_PACE_KM;
+
+  function init(data) {
+    allWorkouts = data;
+    $("#loadState").classList.add("hidden");
+    $("#fallback").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    populateFilters();
+    populateMonthSelectors();
+    initMonthCursor();
+    bindEvents();
+    applyFilters();
+  }
+
+  // ---------- Loading ----------
+  fetch("workouts.json")
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(init)
+    .catch(() => {
+      $("#loadState").classList.add("hidden");
+      $("#fallback").classList.remove("hidden");
+    });
+
+  fetch("clickup_strength.json")
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((data) => {
+      clickupSessions = data;
+      populateExercisePicker();
+      applyStrengthFilters();
+    })
+    .catch(() => {
+      // Strength tab will just show empty states if this file isn't present yet.
+    });
+
+  $("#fileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        init(JSON.parse(ev.target.result));
+      } catch (err) {
+        alert("Could not parse that file as JSON: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- Filters ----------
+  function populateFilters() {
+    const types = [...new Set(allWorkouts.map((w) => w.workout_type))].sort();
+    const sources = [...new Set(allWorkouts.map((w) => w.source_app))].sort();
+    const typeSel = $("#typeFilter");
+    const sourceSel = $("#sourceFilter");
+    types.forEach((t) => typeSel.appendChild(new Option(t, t)));
+    sources.forEach((s) => sourceSel.appendChild(new Option(s, s)));
+
+    const dates = allWorkouts.map((w) => w.date).filter(Boolean).sort();
+    if (dates.length) {
+      $("#fromDate").min = dates[0];
+      $("#fromDate").max = dates[dates.length - 1];
+      $("#toDate").min = dates[0];
+      $("#toDate").max = dates[dates.length - 1];
+      $("#fromDate").value = dates[0];
+      $("#toDate").value = dates[dates.length - 1];
+      $("#dateRangeSub").textContent = `${dates.length} workouts · ${dates[0]} → ${dates[dates.length - 1]}`;
+    }
+  }
+
+  // ---------- Tabs ----------
+  function setTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+
+    const typeSel = $("#typeFilter");
+    const typeField = $("#typeField");
+    const sourceField = $("#sourceField");
+    document.querySelectorAll(".running-only").forEach((el) => el.classList.toggle("visible", tab === "running"));
+    document.querySelectorAll(".strength-only").forEach((el) => el.classList.toggle("visible", tab === "strength"));
+    sourceField.classList.toggle("locked", tab === "strength");
+    $("#coreSection").style.display = tab === "strength" ? "none" : "";
+
+    if (tab === "running") {
+      savedTypeValue = typeSel.value;
+      typeSel.value = "Running";
+      typeSel.disabled = true;
+      typeField.classList.add("locked");
+      $("#tabTitle").textContent = "Running";
+      $("#tabDesc").textContent = "Pace, splits, and heart rate for every run.";
+      $("#card1Label").textContent = "Total Runs";
+      $("#card4Label").textContent = "Best Pace";
+    } else if (tab === "strength") {
+      typeField.classList.add("locked");
+      $("#tabTitle").textContent = "Strength";
+      $("#tabDesc").textContent = "Exercises, load, and consistency from your ClickUp training plan.";
+    } else {
+      typeSel.disabled = false;
+      typeSel.value = savedTypeValue || "";
+      typeField.classList.remove("locked");
+      $("#tabTitle").textContent = "All Workouts";
+      $("#tabDesc").textContent = "Every session synced from Apple Health.";
+      $("#card1Label").textContent = "Total Workouts";
+      $("#card4Label").textContent = "Avg Heart Rate";
+    }
+    applyFilters();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    ["fromDate", "toDate", "typeFilter", "sourceFilter"].forEach((id) =>
+      $("#" + id).addEventListener("change", applyFilters)
+    );
+    $("#resetFilters").addEventListener("click", () => {
+      const dates = allWorkouts.map((w) => w.date).filter(Boolean).sort();
+      $("#fromDate").value = dates[0];
+      $("#toDate").value = dates[dates.length - 1];
+      if (currentTab !== "running") $("#typeFilter").value = "";
+      $("#sourceFilter").value = "";
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      applyFilters();
+    });
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const dates = allWorkouts.map((w) => w.date).filter(Boolean).sort();
+        const maxDate = dates[dates.length - 1];
+        if (btn.dataset.range === "all") {
+          $("#fromDate").value = dates[0];
+        } else {
+          const d = new Date(maxDate);
+          d.setDate(d.getDate() - parseInt(btn.dataset.range, 10));
+          $("#fromDate").value = d.toISOString().slice(0, 10);
+        }
+        $("#toDate").value = maxDate;
+        applyFilters();
+      });
+    });
+    document.querySelectorAll("#workoutTable thead th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.key;
+        if (sortKey === key) {
+          sortDir = sortDir === "asc" ? "desc" : "asc";
+        } else {
+          sortKey = key;
+          sortDir = "asc";
+        }
+        renderTable();
+      });
+    });
+
+    $("#prevMonthBtn").addEventListener("click", () => shiftMonth(-1));
+    $("#nextMonthBtn").addEventListener("click", () => shiftMonth(1));
+    $("#yearSelect").addEventListener("change", () => {
+      monthCursor.year = parseInt($("#yearSelect").value, 10);
+      renderMonthlyChart();
+    });
+    $("#monthSelect").addEventListener("change", () => {
+      monthCursor.month = parseInt($("#monthSelect").value, 10);
+      renderMonthlyChart();
+    });
+
+    document.querySelectorAll("#strengthTable thead th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.skey;
+        if (strengthSortKey === key) {
+          strengthSortDir = strengthSortDir === "asc" ? "desc" : "asc";
+        } else {
+          strengthSortKey = key;
+          strengthSortDir = "asc";
+        }
+        renderStrengthTable();
+      });
+    });
+    $("#exercisePicker").addEventListener("change", () => {
+      selectedExercise = $("#exercisePicker").value;
+      renderLoadChart();
+    });
+  }
+
+  // ---------- Month navigator (Running tab) ----------
+  const MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  let monthCursor = { year: 2024, month: 1 };
+
+  function populateMonthSelectors() {
+    const years = [...new Set(allWorkouts.map((w) => w.date && w.date.slice(0, 4)).filter(Boolean))].sort();
+    const yearSel = $("#yearSelect");
+    yearSel.innerHTML = "";
+    years.forEach((y) => yearSel.appendChild(new Option(y, y)));
+
+    const monthSel = $("#monthSelect");
+    monthSel.innerHTML = "";
+    MONTH_NAMES.forEach((name, idx) => monthSel.appendChild(new Option(name, idx + 1)));
+  }
+
+  function initMonthCursor() {
+    const dates = allWorkouts.map((w) => w.date).filter(Boolean).sort();
+    if (!dates.length) return;
+    const [y, m] = dates[dates.length - 1].split("-").map(Number);
+    monthCursor = { year: y, month: m };
+    syncMonthControls();
+  }
+
+  function syncMonthControls() {
+    $("#yearSelect").value = monthCursor.year;
+    $("#monthSelect").value = monthCursor.month;
+  }
+
+  function shiftMonth(delta) {
+    let m = monthCursor.month + delta;
+    let y = monthCursor.year;
+    if (m > 12) { m = 1; y++; }
+    if (m < 1) { m = 12; y--; }
+    monthCursor = { year: y, month: m };
+    syncMonthControls();
+    renderMonthlyChart();
+  }
+
+  function renderMonthlyChart() {
+    if (currentTab !== "running") return;
+
+    const source = $("#sourceFilter").value;
+    const base = allWorkouts.filter((w) => {
+      if (w.workout_type !== "Running") return false;
+      if (source && w.source_app !== source) return false;
+      return true;
+    });
+
+    const { year, month } = monthCursor;
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const buckets = Array.from({ length: daysInMonth }, () => ({ distance: 0, paceSum: 0, paceCount: 0 }));
+
+    base.forEach((w) => {
+      if (!w.date) return;
+      const [wy, wm, wd] = w.date.split("-").map(Number);
+      if (wy === year && wm === month && w.distance_km) {
+        const b = buckets[wd - 1];
+        b.distance += w.distance_km;
+        if (hasValidPace(w)) { b.paceSum += w.avg_pace_min_per_km; b.paceCount++; }
+      }
+    });
+
+    const labels = buckets.map((_, i) => String(i + 1));
+    const values = buckets.map((b) => Math.round(b.distance * 100) / 100);
+    const paces = buckets.map((b) => (b.paceCount ? b.paceSum / b.paceCount : null));
+
+    const dailyTarget = 8;
+
+    if (charts.monthly) charts.monthly.destroy();
+    const ctx = document.getElementById("monthlyChart").getContext("2d");
+    charts.monthly = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "ما نتوقعه من الاستمرارية · What we think consistency looks like",
+            data: Array(daysInMonth).fill(dailyTarget),
+            backgroundColor: "#F2BEBE",
+            borderRadius: 4,
+            barPercentage: 1.0,
+            categoryPercentage: 0.85,
+            order: 2,
+          },
+          {
+            label: "كيف تبدو الاستمرارية الحقيقية · What real consistency looks like",
+            data: values,
+            backgroundColor: "#C9ECFA",
+            borderRadius: 4,
+            barPercentage: 1.0,
+            categoryPercentage: 0.85,
+            order: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        datasets: { bar: { grouped: false } },
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: {
+              font: { size: 12.5, family: "Rubik", weight: "700" },
+              color: "#4B3A2F",
+              padding: 20,
+              boxWidth: 22,
+              boxHeight: 14,
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx2) => {
+                if (ctx2.datasetIndex === 0) return `Expected: ${dailyTarget} km/day`;
+                return `Actual: ${ctx2.parsed.y.toFixed(2)} km`;
+              },
+              afterLabel: (ctx2) => {
+                if (ctx2.datasetIndex === 1) {
+                  const p = paces[ctx2.dataIndex];
+                  return p ? `Pace: ${fmtPace(p)}/km` : "";
+                }
+                return "";
+              },
+            },
+          },
+        },
+        scales: {
+          x: { title: { display: true, text: "Day of month", font: { size: 11, family: "Rubik" } }, ticks: { font: { size: 10, family: "Rubik" } } },
+          y: { ticks: { font: { size: 11, family: "Rubik" } } },
+        },
+      },
+    });
+    document.getElementById("monthlyChart").style.height = "440px";
+  }
+
+  // ---------- Strength tab (ClickUp training data) ----------
+  function applyStrengthFilters() {
+    const from = $("#fromDate").value;
+    const to = $("#toDate").value;
+    strengthFiltered = clickupSessions.filter((s) => {
+      if (from && s.date && s.date < from) return false;
+      if (to && s.date && s.date > to) return false;
+      return true;
+    });
+    if (currentTab !== "strength") return;
+    renderStrengthCards();
+    renderStrengthCharts();
+    renderStrengthTable();
+  }
+
+  function allExercises(sessions) {
+    const out = [];
+    sessions.forEach((s) => (s.exercises || []).forEach((e) => out.push(e)));
+    return out;
+  }
+
+  function renderStrengthCards() {
+    $("#cardStrengthSessions").textContent = strengthFiltered.length;
+
+    const exercises = allExercises(strengthFiltered);
+    const completionRate = exercises.length
+      ? Math.round((exercises.filter((e) => e.done).length / exercises.length) * 100)
+      : null;
+    $("#cardCompletionRate").innerHTML = completionRate != null ? completionRate + " <small>%</small>" : "–";
+
+    const skipCounts = {};
+    exercises.filter((e) => !e.done).forEach((e) => { skipCounts[e.name] = (skipCounts[e.name] || 0) + 1; });
+    const topSkipped = Object.entries(skipCounts).sort((a, b) => b[1] - a[1])[0];
+    $("#cardMostSkipped").textContent = topSkipped ? `${topSkipped[0]} (${topSkipped[1]}×)` : "–";
+
+    const loads = strengthFiltered.filter((s) => s.load_used != null).map((s) => s.load_used);
+    const avgLoad = loads.length ? loads.reduce((a, b) => a + b, 0) / loads.length : null;
+    $("#cardAvgLoad").textContent = avgLoad != null ? avgLoad.toFixed(1) : "–";
+  }
+
+  function renderStrengthCharts() {
+    renderSkipChart();
+    renderLoadChart();
+    renderDistributionChart("intensityChart", "intensity", ["Easy", "Moderate", "Hard", "Peak", "Deload"]);
+    renderDistributionChart("sessionTypeChart", "session_type", ["Run", "Gym", "Calisthenics", "Recovery", "Mobility", "Walk"]);
+  }
+
+  function renderSkipChart() {
+    const skipCounts = {};
+    allExercises(strengthFiltered).filter((e) => !e.done).forEach((e) => {
+      skipCounts[e.name] = (skipCounts[e.name] || 0) + 1;
+    });
+    const top = Object.entries(skipCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+    if (charts.skip) charts.skip.destroy();
+    const ctx = document.getElementById("skipChart").getContext("2d");
+    charts.skip = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: top.map((t) => t[0]),
+        datasets: [{ label: "times skipped", data: top.map((t) => t[1]), backgroundColor: "#D96060", borderRadius: 4 }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { font: { size: 11, family: "Rubik" }, stepSize: 1 } },
+          y: { ticks: { font: { size: 11, family: "Rubik" } } },
+        },
+      },
+    });
+    document.getElementById("skipChart").style.height = "440px";
+  }
+
+  function populateExercisePicker() {
+    const counts = {};
+    const loadCounts = {};
+    allExercises(clickupSessions).forEach((e) => {
+      counts[e.name] = (counts[e.name] || 0) + 1;
+      if (e.done && e.load != null) loadCounts[e.name] = (loadCounts[e.name] || 0) + 1;
+    });
+    const names = Object.entries(counts).sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    const sel = $("#exercisePicker");
+    sel.innerHTML = "";
+    names.forEach((n) => sel.appendChild(new Option(n, n)));
+
+    const namesWithLoad = Object.entries(loadCounts).sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    if (namesWithLoad.length) selectedExercise = namesWithLoad[0];
+    else if (names.length) selectedExercise = names[0];
+    sel.value = selectedExercise;
+  }
+
+  function renderLoadChart() {
+    if (charts.load) charts.load.destroy();
+    if (!selectedExercise) return;
+
+    const points = [];
+    strengthFiltered.forEach((s) => {
+      (s.exercises || []).forEach((e) => {
+        if (e.name === selectedExercise && e.done && e.load != null && s.date) {
+          points.push({ date: s.date, load: e.load });
+        }
+      });
+    });
+    points.sort((a, b) => (a.date > b.date ? 1 : -1));
+
+    const ctx = document.getElementById("loadChart").getContext("2d");
+    charts.load = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: points.map((p) => p.date),
+        datasets: [{
+          label: selectedExercise,
+          data: points.map((p) => p.load),
+          borderColor: "#755F4D",
+          backgroundColor: "#755F4D22",
+          pointRadius: 3,
+          tension: 0.2,
+          fill: true,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { maxTicksLimit: 12, font: { size: 10, family: "Rubik" } } },
+          y: { ticks: { font: { size: 11, family: "Rubik" } } },
+        },
+      },
+    });
+    document.getElementById("loadChart").style.height = "440px";
+  }
+
+  function renderDistributionChart(canvasId, field, order) {
+    const counts = {};
+    strengthFiltered.forEach((s) => { if (s[field]) counts[s[field]] = (counts[s[field]] || 0) + 1; });
+    const labels = order.filter((o) => counts[o]);
+    const values = labels.map((l) => counts[l]);
+
+    if (charts[canvasId]) charts[canvasId].destroy();
+    const ctx = document.getElementById(canvasId).getContext("2d");
+    charts[canvasId] = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{ data: values, backgroundColor: "#C9ECFA", borderRadius: 4 }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { font: { size: 11, family: "Rubik" } } },
+          y: { ticks: { font: { size: 11, family: "Rubik" }, stepSize: 1 } },
+        },
+      },
+    });
+    document.getElementById(canvasId).style.height = "260px";
+  }
+
+  function renderStrengthTable() {
+    document.querySelectorAll("#strengthTable thead th").forEach((th) => {
+      th.classList.toggle("sorted", th.dataset.skey === strengthSortKey);
+      th.innerHTML = th.textContent.replace(/ ?[▲▼]$/, "") +
+        (th.dataset.skey === strengthSortKey ? `<span class="arrow">${strengthSortDir === "asc" ? "▲" : "▼"}</span>` : "");
+    });
+
+    const withRatio = strengthFiltered.map((s) => {
+      const ex = s.exercises || [];
+      const doneCount = ex.filter((e) => e.done).length;
+      return { ...s, done_ratio: ex.length ? doneCount / ex.length : null, _doneCount: doneCount, _total: ex.length };
+    });
+
+    const sorted = [...withRatio].sort((a, b) => {
+      let av = a[strengthSortKey], bv = b[strengthSortKey];
+      if (av == null) av = strengthSortDir === "asc" ? Infinity : -Infinity;
+      if (bv == null) bv = strengthSortDir === "asc" ? Infinity : -Infinity;
+      if (typeof av === "string") return strengthSortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+      return strengthSortDir === "asc" ? av - bv : bv - av;
+    });
+
+    $("#strengthRowCount").textContent = `${sorted.length} session${sorted.length === 1 ? "" : "s"}`;
+
+    const tbody = $("#strengthTableBody");
+    tbody.innerHTML = "";
+
+    if (!sorted.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No strength sessions match this date range.</td></tr>`;
+      return;
+    }
+
+    sorted.forEach((s) => {
+      const hasExercises = s.exercises && s.exercises.length > 0;
+      const badgeClass = s.done_ratio == null ? "" : s.done_ratio >= 0.8 ? "full" : s.done_ratio >= 0.5 ? "partial" : "low";
+      const tr = document.createElement("tr");
+      tr.className = hasExercises ? "expandable" : "";
+      tr.innerHTML = `
+        <td>${s.date || "–"}</td>
+        <td>${s.session_name || "–"}</td>
+        <td>${s.session_type ? `<span class="badge">${s.session_type}</span>` : "–"}</td>
+        <td>${s.intensity || "–"}</td>
+        <td>${s.week || "–"}</td>
+        <td>${s.load_used != null ? s.load_used : "–"}</td>
+        <td>${hasExercises ? `<span class="done-badge ${badgeClass}">${s._doneCount}/${s._total} done</span>` : "–"}</td>
+      `;
+      if (hasExercises) {
+        tr.addEventListener("click", () => {
+          if (expandedStrengthIds.has(s.id)) expandedStrengthIds.delete(s.id);
+          else expandedStrengthIds.add(s.id);
+          renderStrengthTable();
+        });
+      }
+      tbody.appendChild(tr);
+
+      if (hasExercises && expandedStrengthIds.has(s.id)) {
+        const exTr = document.createElement("tr");
+        exTr.className = "splits-row";
+        const chips = s.exercises
+          .map((e) => `<span class="exercise-chip ${e.done ? "done" : "skipped"}"><b>${e.name}</b>${e.detail ? " · " + e.detail : ""}</span>`)
+          .join("");
+        exTr.innerHTML = `<td colspan="7"><div class="exercise-list">${chips}</div></td>`;
+        tbody.appendChild(exTr);
+      }
+    });
+  }
+
+  function applyFilters() {
+    const from = $("#fromDate").value;
+    const to = $("#toDate").value;
+    const type = $("#typeFilter").value;
+    const source = $("#sourceFilter").value;
+
+    filtered = allWorkouts.filter((w) => {
+      if (from && w.date < from) return false;
+      if (to && w.date > to) return false;
+      if (type && w.workout_type !== type) return false;
+      if (source && w.source_app !== source) return false;
+      return true;
+    });
+
+    renderCards();
+    renderCharts();
+    renderTable();
+    applyStrengthFilters();
+  }
+
+  // ---------- Summary cards ----------
+  function renderCards() {
+    $("#cardTotalWorkouts").textContent = filtered.length;
+
+    const totalDist = filtered.reduce((s, w) => s + (w.distance_km || 0), 0);
+    $("#cardTotalDistance").innerHTML = totalDist.toFixed(1) + " <small>km</small>";
+
+    const paced = filtered.filter(hasValidPace);
+    const avgPace = paced.length
+      ? paced.reduce((s, w) => s + w.avg_pace_min_per_km, 0) / paced.length
+      : null;
+    $("#cardAvgPace").innerHTML = avgPace ? fmtPace(avgPace) + " <small>/km</small>" : "–";
+
+    if (currentTab === "running") {
+      const bestPace = paced.length ? Math.min(...paced.map((w) => w.avg_pace_min_per_km)) : null;
+      $("#cardCard4").innerHTML = bestPace ? fmtPace(bestPace) + " <small>/km</small>" : "–";
+
+      const worstPace = paced.length ? Math.max(...paced.map((w) => w.avg_pace_min_per_km)) : null;
+      $("#cardWorstPace").innerHTML = worstPace ? fmtPace(worstPace) + " <small>/km</small>" : "–";
+
+      const distanced = filtered.filter((w) => w.distance_km >= MIN_DISTANCE_FOR_PACE_KM);
+      const furthest = distanced.length ? Math.max(...distanced.map((w) => w.distance_km)) : null;
+      $("#cardFurthestDistance").innerHTML = furthest ? furthest.toFixed(2) + " <small>km</small>" : "–";
+
+      const least = distanced.length ? Math.min(...distanced.map((w) => w.distance_km)) : null;
+      $("#cardLeastDistance").innerHTML = least ? least.toFixed(2) + " <small>km</small>" : "–";
+
+      const hrWorkouts = filtered.filter((w) => w.max_heart_rate);
+      const maxHr = hrWorkouts.length ? Math.max(...hrWorkouts.map((w) => w.max_heart_rate)) : null;
+      $("#cardMaxHr").innerHTML = maxHr ? Math.round(maxHr) + " <small>bpm</small>" : "–";
+
+      renderPersonalBests();
+    } else {
+      const hrWorkouts = filtered.filter((w) => w.avg_heart_rate);
+      const avgHr = hrWorkouts.length
+        ? hrWorkouts.reduce((s, w) => s + w.avg_heart_rate, 0) / hrWorkouts.length
+        : null;
+      $("#cardCard4").innerHTML = avgHr ? Math.round(avgHr) + " <small>bpm</small>" : "–";
+    }
+  }
+
+  function fmtPace(minPerKm) {
+    const m = Math.floor(minPerKm);
+    const s = Math.round((minPerKm - m) * 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function fmtDuration(min) {
+    if (min == null) return "–";
+    const h = Math.floor(min / 60);
+    const m = Math.round(min % 60);
+    return h > 0 ? `${h}h ${m}m` : `${m}m`;
+  }
+
+  function fmtClock(totalMin) {
+    const totalSec = Math.round(totalMin * 60);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  // ---------- Personal Bests (running tab) ----------
+  // No GPS-track data is available, so these aren't true rolling best-splits
+  // within a longer run (like Strava's "Best Efforts") -- they're the
+  // fastest/slowest *whole runs* whose recorded distance lands within ±7%
+  // of each target distance. 1 mile is omitted: no run in the data falls
+  // near that distance, so there's nothing honest to show.
+  const RACE_DISTANCES = [
+    { badge: "1K", label: "1 km", km: 1, accent: "c-blue" },
+    { badge: "2MI", label: "2 mi", km: 3.21869, accent: "c-green" },
+    { badge: "5K", label: "5 km", km: 5, accent: "c-yellow" },
+    { badge: "5MI", label: "5 mi", km: 8.04672, accent: "c-brown" },
+    { badge: "8K", label: "8 km", km: 8, accent: "c-coral" },
+    { badge: "10K", label: "10 km", km: 10, accent: "c-blue" },
+    { badge: "10MI", label: "10 mi", km: 16.0934, accent: "c-green" },
+    { badge: "21.1", label: "Half Marathon", km: 21.1, accent: "c-yellow" },
+  ];
+  const RACE_DISTANCE_TOLERANCE = 0.07;
+
+  function fmtBestDate(dateStr) {
+    if (!dateStr) return "";
+    const d = new Date(dateStr + "T00:00:00");
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function renderPersonalBests() {
+    const base = filtered.filter((w) => w.workout_type === "Running" && w.distance_km >= MIN_DISTANCE_FOR_PACE_KM);
+    const grid = $("#personalBestsGrid");
+    grid.innerHTML = "";
+
+    RACE_DISTANCES.forEach((rd) => {
+      const matches = base.filter((w) => Math.abs(w.distance_km - rd.km) / rd.km <= RACE_DISTANCE_TOLERANCE);
+      const withPace = matches.filter(hasValidPace);
+      const card = document.createElement("div");
+
+      if (!withPace.length) {
+        card.className = "pb-card empty";
+        card.innerHTML = `
+          <div class="pb-badge">${rd.badge}</div>
+          <div class="pb-label">${rd.label}</div>
+          <div class="pb-empty-text">No runs near this distance yet</div>
+        `;
+        grid.appendChild(card);
+        return;
+      }
+
+      const best = withPace.reduce((a, b) => (a.avg_pace_min_per_km < b.avg_pace_min_per_km ? a : b));
+      const worst = withPace.reduce((a, b) => (a.avg_pace_min_per_km > b.avg_pace_min_per_km ? a : b));
+
+      card.className = "pb-card";
+      card.innerHTML = `
+        <div class="pb-badge ${rd.accent}">${rd.badge}</div>
+        <div class="pb-label">${rd.label}</div>
+        <div class="pb-stats">
+          <div class="pb-stat-block">
+            <div class="pb-stat-tag best">Best</div>
+            <div class="pb-time">${fmtClock(best.avg_pace_min_per_km * rd.km)}</div>
+            <div class="pb-pace">${fmtPace(best.avg_pace_min_per_km)}/km</div>
+            <div class="pb-date">${fmtBestDate(best.date)}</div>
+          </div>
+          <div class="pb-stat-block">
+            <div class="pb-stat-tag worst">Worst</div>
+            <div class="pb-time">${fmtClock(worst.avg_pace_min_per_km * rd.km)}</div>
+            <div class="pb-pace">${fmtPace(worst.avg_pace_min_per_km)}/km</div>
+            <div class="pb-date">${fmtBestDate(worst.date)}</div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- Charts ----------
+  function renderCharts() {
+    const byDateAsc = [...filtered].sort((a, b) => (a.date > b.date ? 1 : -1));
+
+    const paceData = byDateAsc.filter(hasValidPace);
+    renderLineChart("paceChart", "pace", {
+      labels: paceData.map((w) => w.date),
+      values: paceData.map((w) => w.avg_pace_min_per_km),
+      label: "min/km",
+      color: "#755F4D",
+      yFormatter: (v) => fmtPace(v),
+    });
+
+    const hrData = byDateAsc.filter((w) => w.avg_heart_rate);
+    renderLineChart("hrChart", "hr", {
+      labels: hrData.map((w) => w.date),
+      values: hrData.map((w) => w.avg_heart_rate),
+      label: "bpm",
+      color: "#D96060",
+    });
+
+    const weekly = {};
+    byDateAsc.forEach((w) => {
+      if (!w.distance_km) return;
+      const weekStart = mondayOf(w.date);
+      weekly[weekStart] = (weekly[weekStart] || 0) + w.distance_km;
+    });
+    const weekKeys = Object.keys(weekly).sort();
+    renderWeeklyChart(weekKeys, weekKeys.map((k) => Math.round(weekly[k] * 100) / 100));
+
+    renderMonthlyChart();
+  }
+
+  function mondayOf(dateStr) {
+    const d = new Date(dateStr + "T00:00:00");
+    const day = d.getDay() || 7;
+    d.setDate(d.getDate() - day + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function renderLineChart(canvasId, key, opts) {
+    if (charts[key]) charts[key].destroy();
+    const ctx = document.getElementById(canvasId).getContext("2d");
+    charts[key] = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: opts.labels,
+        datasets: [{
+          label: opts.label,
+          data: opts.values,
+          borderColor: opts.color,
+          backgroundColor: opts.color + "22",
+          pointRadius: 2,
+          tension: 0.25,
+          fill: true,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: opts.yFormatter
+              ? { label: (ctx) => opts.yFormatter(ctx.parsed.y) }
+              : undefined,
+          },
+        },
+        scales: {
+          x: { ticks: { maxTicksLimit: 14, font: { size: 11, family: "Rubik" } } },
+          y: {
+            reverse: key === "pace",
+            max: key === "pace" ? 20 : undefined,
+            ticks: {
+              font: { size: 11, family: "Rubik" },
+              callback: opts.yFormatter ? (v) => opts.yFormatter(v) : undefined,
+            },
+          },
+        },
+      },
+    });
+    document.getElementById(canvasId).parentElement.style.position = "relative";
+    document.getElementById(canvasId).style.height = "440px";
+  }
+
+  function renderWeeklyChart(labels, values) {
+    if (charts.weeklyChart) charts.weeklyChart.destroy();
+    const ctx = document.getElementById("weeklyChart").getContext("2d");
+    charts.weeklyChart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "ما نتوقعه من الاستمرارية · What we think consistency looks like",
+            data: Array(labels.length).fill(40),
+            backgroundColor: "#F2BEBE",
+            borderRadius: 4,
+            barPercentage: 1.0,
+            categoryPercentage: 0.85,
+            order: 2,
+          },
+          {
+            label: "كيف تبدو الاستمرارية الحقيقية · What real consistency looks like",
+            data: values,
+            backgroundColor: "#5EAF7A",
+            borderRadius: 4,
+            barPercentage: 1.0,
+            categoryPercentage: 0.85,
+            order: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: {
+              font: { size: 12.5, family: "Rubik", weight: "700" },
+              color: "#4B3A2F",
+              padding: 20,
+              boxWidth: 22,
+              boxHeight: 14,
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.datasetIndex === 0) return "Expected: 40 km";
+                return `Actual: ${ctx.parsed.y.toFixed(1)} km`;
+              },
+            },
+          },
+        },
+        datasets: { bar: { grouped: false } },
+        scales: {
+          x: { ticks: { maxTicksLimit: 14, font: { size: 11, family: "Rubik" } } },
+          y: { ticks: { font: { size: 11, family: "Rubik" } } },
+        },
+      },
+    });
+    document.getElementById("weeklyChart").style.height = "440px";
+  }
+
+  function renderBarChart(canvasId, opts) {
+    if (charts[canvasId]) charts[canvasId].destroy();
+    const ctx = document.getElementById(canvasId).getContext("2d");
+    charts[canvasId] = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: opts.labels,
+        datasets: [{
+          label: "km",
+          data: opts.values,
+          backgroundColor: "#5EAF7A",
+          borderRadius: 4,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { maxTicksLimit: 14, font: { size: 11, family: "Rubik" } } },
+          y: { ticks: { font: { size: 11, family: "Rubik" } } },
+        },
+      },
+    });
+    document.getElementById(canvasId).style.height = "440px";
+  }
+
+  // ---------- Table ----------
+  function renderTable() {
+    document.querySelectorAll("#workoutTable thead th").forEach((th) => {
+      th.classList.toggle("sorted", th.dataset.key === sortKey);
+      th.innerHTML = th.textContent.replace(/ ?[▲▼]$/, "") +
+        (th.dataset.key === sortKey ? `<span class="arrow">${sortDir === "asc" ? "▲" : "▼"}</span>` : "");
+    });
+
+    const sorted = [...filtered].sort((a, b) => {
+      let av = a[sortKey], bv = b[sortKey];
+      if (av == null) av = sortDir === "asc" ? Infinity : -Infinity;
+      if (bv == null) bv = sortDir === "asc" ? Infinity : -Infinity;
+      if (typeof av === "string") return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortDir === "asc" ? av - bv : bv - av;
+    });
+
+    $("#rowCount").textContent = `${sorted.length} workout${sorted.length === 1 ? "" : "s"}`;
+
+    const tbody = $("#tableBody");
+    tbody.innerHTML = "";
+
+    if (!sorted.length) {
+      tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No workouts match these filters.</td></tr>`;
+      return;
+    }
+
+    sorted.forEach((w) => {
+      const hasSplits = w.splits && w.splits.length > 0;
+      const tr = document.createElement("tr");
+      tr.className = hasSplits ? "expandable" : "";
+      tr.innerHTML = `
+        <td>${w.date || "–"} <span class="muted">${w.start_time ? w.start_time.slice(0, 5) : ""}</span></td>
+        <td><span class="badge">${w.workout_type}</span></td>
+        <td>${fmtDuration(w.duration_min)}</td>
+        <td>${w.distance_km != null ? w.distance_km.toFixed(2) + " km" : "–"}</td>
+        <td>${w.avg_pace_per_km_fmt ? w.avg_pace_per_km_fmt + "/km" : "–"}</td>
+        <td>${w.avg_heart_rate != null ? Math.round(w.avg_heart_rate) : "–"}</td>
+        <td>${w.max_heart_rate != null ? w.max_heart_rate : "–"}</td>
+        <td>${w.calories != null ? Math.round(w.calories) : "–"}</td>
+        <td><span class="source-tag">${w.source_app || "–"}</span>${hasSplits ? ' <span class="muted">▾ laps</span>' : ""}</td>
+      `;
+      if (hasSplits) {
+        tr.addEventListener("click", () => {
+          if (expandedIds.has(w.id)) expandedIds.delete(w.id);
+          else expandedIds.add(w.id);
+          renderTable();
+        });
+      }
+      tbody.appendChild(tr);
+
+      if (hasSplits && expandedIds.has(w.id)) {
+        const splitTr = document.createElement("tr");
+        splitTr.className = "splits-row";
+        const chips = w.splits
+          .map((s) => `<span class="lap-chip">Lap <b>${s.lap}</b> · ${fmtDuration(s.duration_min)}</span>`)
+          .join("");
+        splitTr.innerHTML = `<td colspan="9"><div class="lap-list">${chips}</div></td>`;
+        tbody.appendChild(splitTr);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
